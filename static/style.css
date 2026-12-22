@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-main { width: min(680px, calc(100% - 32px)); margin: clamp(28px, 9vw, 110px) auto; }
+main { width: min(820px, calc(100% - 32px)); margin: clamp(28px, 9vw, 110px) auto; }
 h1 { font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.045em; margin: 0; line-height: 1.08; }
 header p, .note { color: #42596d; line-height: 1.55; }
 form, section { background: white; padding: clamp(16px, 4vw, 28px); margin-top: 24px; border: 1px solid #ccdae3; border-radius: 12px; }
@@ -14,12 +14,14 @@ label { display: block; font-size: .92rem; font-weight: 650; margin-bottom: 8px;
 textarea, select, button { font: inherit; }
 textarea, select { border: 1px solid #899fab; border-radius: 7px; padding: 10px; background: #fbfdfe; color: inherit; }
 textarea { resize: vertical; width: 100%; min-height: 92px; line-height: 1.55; }
+.sentence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 20px; }
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-top: 14px; }
 button { border: 0; border-radius: 7px; background: #185c6c; color: white; padding: 11px 16px; cursor: pointer; font-weight: 650; }
 button:hover { background: #144b59; }
 :focus-visible { outline: 3px solid #277e9a; outline-offset: 3px; }
 h2 { margin: 0 0 17px; font-size: 1.25rem; }
-h2 span { text-transform: capitalize; margin-left: .45rem; color: #185c6c; }
+h3 { margin: 0; font-size: .95rem; }
+h3 span { text-transform: capitalize; margin-left: .45rem; color: #185c6c; }
 .score { display: grid; grid-template-columns: 72px minmax(40px, 1fr) 60px; align-items: center; gap: 12px; margin: 10px 0; }
 .score span:first-child { text-transform: capitalize; }
 .score span:last-child { text-align: right; font-variant-numeric: tabular-nums; }

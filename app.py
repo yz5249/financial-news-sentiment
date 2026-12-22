@@ -11,7 +11,9 @@ from models import CHECKPOINTS, MODEL_NAMES, SentimentLSTM, bert_predictor, load
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 24_000
 EXAMPLE = "Operating profit was EUR 12 million compared with EUR 8 million a year earlier."
+COMPARISON_EXAMPLE = "Operating profit was EUR 8 million compared with EUR 12 million a year earlier."
 MAX_TEXT = 1000
+MODEL_OPTIONS = {"all": "All three models", **MODEL_NAMES}
 
 
 @lru_cache(maxsize=3)
@@ -31,28 +33,38 @@ def load_predictor(model_name):
 @app.route("/", methods=["GET", "POST"])
 def index():
     text = EXAMPLE
-    model_name = "bert"
-    prediction = None
+    comparison = COMPARISON_EXAMPLE
+    model_name = "all"
+    results = []
     error = None
     if request.method == "POST":
         text = request.form.get("sentence", "").strip()
+        comparison = request.form.get("comparison", "").strip()
         model_name = request.form.get("model", "bert")
-        if model_name not in MODEL_NAMES:
+        if model_name not in MODEL_OPTIONS:
             error = "Select a listed model."
         elif not text or len(text) > MAX_TEXT:
             error = f"Enter a financial news sentence of 1 to {MAX_TEXT} characters."
+        elif len(comparison) > MAX_TEXT:
+            error = f"Keep the comparison sentence within {MAX_TEXT} characters."
         else:
+            sentences = [text, comparison] if comparison else [text]
+            selected_models = MODEL_NAMES if model_name == "all" else (model_name,)
             try:
-                probabilities = load_predictor(model_name)([text])[0]
-            except (FileNotFoundError, OSError):
-                error = "Model files are missing. Run uv run train.py from the repository."
-            else:
-                prediction = {
-                    "label": LABELS[int(probabilities.argmax())],
-                    "scores": [(label, float(score) * 100) for label, score in zip(LABELS, probabilities)],
-                }
-    return render_template("index.html", text=text, model_name=model_name, examples=MODEL_NAMES,
-                           prediction=prediction, error=error, max_text=MAX_TEXT)
+                results = [
+                    (MODEL_NAMES[slug], [
+                        {
+                            "label": LABELS[int(scores.argmax())],
+                            "scores": [(label, float(score) * 100) for label, score in zip(LABELS, scores)],
+                        }
+                        for scores in load_predictor(slug)(sentences)
+                    ])
+                    for slug in selected_models
+                ]
+            except OSError:
+                error = "Model files are missing. Run uv run --locked train.py from the repository."
+    return render_template("index.html", text=text, comparison=comparison, model_name=model_name,
+                           model_options=MODEL_OPTIONS, results=results, error=error, max_text=MAX_TEXT)
 
 
 if __name__ == "__main__":

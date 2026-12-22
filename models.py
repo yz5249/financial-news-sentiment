@@ -72,6 +72,8 @@ def bert_predictor(model, tokenizer):
 
 
 def load_bert(folder):
+    if not (folder / "config.json").is_file():
+        raise FileNotFoundError(f"Missing local BERT configuration in {folder}")
     tokenizer = BertTokenizerFast.from_pretrained(folder, local_files_only=True)
     model = BertForSequenceClassification.from_pretrained(
         folder, local_files_only=True, num_labels=len(LABELS),

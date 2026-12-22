@@ -10,10 +10,13 @@ Install Python 3.11 or 3.12 and [uv](https://docs.astral.sh/uv/getting-started/i
 
 ```bash
 uv sync --locked
+uv run --locked train.py
 uv run --locked app.py
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The course ZIP contains the three checkpoints needed by the demo. Enter an English financial news sentence and choose a model. For a comparison, change “EUR 12 million compared with EUR 8 million” to “EUR 8 million compared with EUR 12 million.” Try the same pair with all three models.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The training step creates local model checkpoints on a fresh GitHub checkout. If you have the course ZIP with checkpoints already present, you can start the demo immediately after setup.
+
+Select **Analyze sentiment** with the two prefilled sentences and **All three models** to see the effect of reversing “EUR 12 million compared with EUR 8 million.” You can edit both sentences, or clear the comparison field to classify a single sentence. The [recorded evaluation](results/README.md) includes the results for all nine challenge pairs.
 
 ## Reproduce training and evaluation
 
