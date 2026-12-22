@@ -1,6 +1,6 @@
 # Financial News Sentiment Analysis
 
-Yuqian Zhou · Applied Deep Learning & AI · Fall 2026
+Yuqian Zhou · 9100 Applied Deep AI · Fall 2026
 
 How well do a lexical baseline, a recurrent neural network, and a pretrained Transformer classify the investor-oriented sentiment of a financial news sentence? How do their predictions change when small edits reverse the sentence's financial implication?
 
