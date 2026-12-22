@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Financial News Sentiment</title>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Financial News Sentiment</h1>
+      <p>Classify an English financial news sentence from an investor's perspective.</p>
+    </header>
+    <form method="post">
+      <label for="sentence">News sentence</label>
+      <textarea id="sentence" name="sentence" maxlength="{{ max_text }}" required rows="4">{{ text }}</textarea>
+      <div class="controls">
+        <div>
+          <label for="model">Model</label>
+          <select id="model" name="model">
+            {% for key, label in examples.items() %}
+            <option value="{{ key }}"{% if key == model_name %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit">Analyze sentiment</button>
+      </div>
+    </form>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% if prediction %}
+    <section aria-labelledby="result">
+      <h2 id="result">Predicted sentiment <span>{{ prediction.label }}</span></h2>
+      {% for label, score in prediction.scores %}
+      <div class="score">
+        <span>{{ label }}</span>
+        <meter aria-label="{{ label }}" min="0" max="100" value="{{ score }}"></meter>
+        <span>{{ "%.1f"|format(score) }}%</span>
+      </div>
+      {% endfor %}
+      <p class="note">Scores are model probabilities and have not been calibrated.</p>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
